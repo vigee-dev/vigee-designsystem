@@ -1,6 +1,6 @@
 {
   "version": "1.4.29",
-  "generatedAt": "2026-11-26T10:34:16.349Z",
+  "generatedAt": "2026-11-29T13:58:54.013Z",
   "readme": "Design system Vigee. Lis `rules`, puis les composants de `essentials` : ce sont les premières fiches de `components` (essential: true). Chaque fiche dit à quoi sert le composant (description), quand l'utiliser (useWhen), quand ne pas l'utiliser (dontUseFor), ses propriétés (props : « nom?: type = défaut ») et un exemple. Avant de créer un élément d'interface, cherche-le ici par son nom ou par son usage ; s'il n'existe pas, dis-le dans le ticket plutôt que d'en créer un à côté. `patterns` donne les assemblages courants (formulaire, dialogue, tableau). Les icônes sont à la fin : `iconMap` pour les raccourcis du Button, `icons.names` pour le reste.",
   "rules": [
     "UTILISE UNIQUEMENT les composants listés dans cet index — ne recrée jamais un composant existant.",
@@ -999,6 +999,52 @@
         "photo d'un utilisateur → utiliser Avatar/Avatar"
       ],
       "example": "const logo = useLogoMark(isTeam); <LogoMark src={`/api/clients/${id}/logo`} alt={name} logo={logo} data-testid={`tickets-client-logo-${id}`} />{!logo.replacesLabel && name}"
+    },
+    {
+      "name": "PersonFace",
+      "category": "Avatar",
+      "importPath": "@vigee-designsystem/components/Avatar/PersonFace",
+      "exportType": "named",
+      "props": [
+        "name: string | null | undefined",
+        "src?: string | null",
+        "size?: number = 28",
+        "testId?: string"
+      ],
+      "formIntegration": false,
+      "description": "Visage d'une personne qui parle ou agit : sa photo, sinon ses initiales, jamais un rond vide.",
+      "useWhen": [
+        "auteur d'un message, de la réponse à une question, de la clôture d'une demande → passer `name` (nom complet) et `src` (photo signée ou `/api/user/avatar/{id}`)"
+      ],
+      "dontUseFor": [
+        "photo de profil dans un en-tête ou une barre latérale → utiliser Avatar/Avatar",
+        "logo d'une marque ou d'un assistant → une image simple"
+      ],
+      "example": "<PersonFace name=\"Romain Dagnan\" src={avatarUrl} size={28} />"
+    },
+    {
+      "name": "SpeakerName",
+      "category": "Avatar",
+      "importPath": "@vigee-designsystem/components/Avatar/SpeakerName",
+      "exportType": "named",
+      "props": [
+        "name?: string | null",
+        "label?: string",
+        "tag?: string",
+        "align?: \"start\" | \"end\" = \"start\"",
+        "testId?: string"
+      ],
+      "formIntegration": false,
+      "description": "Nom de qui parle, au-dessus d'une bulle de message : le prénom d'une personne, ou un libellé (« Assistant Vigee · relu par Romain ») suivi d'une pastille (« IA »).",
+      "useWhen": [
+        "fil de conversation avec plusieurs interlocuteurs → au-dessus de chaque bulle reçue",
+        "message d'un assistant automatique → `label` + `tag=\"IA\"`"
+      ],
+      "dontUseFor": [
+        "ligne d'historique (changement de statut) → texte simple",
+        "ses propres messages → rien, on sait qui on est"
+      ],
+      "example": "<SpeakerName name=\"Romain Dagnan\" /> · <SpeakerName label=\"Assistant Vigee\" tag=\"IA\" />"
     },
     {
       "name": "ActionWithValidation",
