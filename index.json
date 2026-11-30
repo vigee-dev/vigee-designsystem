@@ -1,6 +1,6 @@
 {
   "version": "1.4.29",
-  "generatedAt": "2026-11-30T08:18:57.418Z",
+  "generatedAt": "2026-11-30T09:59:35.499Z",
   "readme": "Design system Vigee. Lis `rules`, puis les composants de `essentials` : ce sont les premières fiches de `components` (essential: true). Chaque fiche dit à quoi sert le composant (description), quand l'utiliser (useWhen), quand ne pas l'utiliser (dontUseFor), ses propriétés (props : « nom?: type = défaut ») et un exemple. Avant de créer un élément d'interface, cherche-le ici par son nom ou par son usage ; s'il n'existe pas, dis-le dans le ticket plutôt que d'en créer un à côté. `patterns` donne les assemblages courants (formulaire, dialogue, tableau). Les icônes sont à la fin : `iconMap` pour les raccourcis du Button, `icons.names` pour le reste.",
   "rules": [
     "UTILISE UNIQUEMENT les composants listés dans cet index — ne recrée jamais un composant existant.",
@@ -1247,7 +1247,8 @@
         "container?: boolean",
         "keys?: Key[] = [{ dataKey: \"total\", color: color }]",
         "euro?: boolean = false",
-        "height?: number = 350"
+        "height?: number = 350",
+        "tickInterval?: number | \"preserveStartEnd\" = 0"
       ],
       "formIntegration": false,
       "description": "Graphique en aires (area chart) avec dégradé pour visualiser l'évolution d'une ou plusieurs métriques dans le temps.",
@@ -3066,7 +3067,7 @@
         "className?: string"
       ],
       "formIntegration": false,
-      "description": "Top numéroté sobre : un rang gris clair, un titre, une ligne grise dessous (la provenance), et une phrase de chiffres à droite ; un texte quand la liste est vide.",
+      "description": "Top numéroté sobre : un rang gris clair, un titre, la phrase de chiffres dessous, puis la provenance en gris ; tient dans une colonne étroite ; un texte quand la liste est vide.",
       "useWhen": [
         "les 3 meilleures annonces, pages ou campagnes avec leurs chiffres en une phrase → utiliser `TopList`",
         "un classement où les chiffres sont du texte et non des montants → utiliser `TopList`"
@@ -4001,6 +4002,30 @@
         "un seul niveau de filtre simple sans URL → utiliser TabMobile"
       ],
       "example": "<TabsResponsive query=\"tab\" defaultValue=\"overview\" options={[{ name: \"Vue générale\", value: \"overview\" }, { name: \"Détails\", value: \"details\", count: 3 }]} />"
+    },
+    {
+      "name": "ActivityFeed",
+      "category": "Timeline",
+      "importPath": "@vigee-designsystem/components/Timeline/ActivityFeed",
+      "exportType": "named",
+      "props": [
+        "items: ActivityItem[]",
+        "empty?: string",
+        "testIdPrefix: string",
+        "className?: string"
+      ],
+      "formIntegration": false,
+      "description": "Fil d'activité : une ligne par événement, l'avatar de qui l'a fait (une personne ou un agent), la phrase, la date en petit ; un clic déplie le détail quand il y en a ; en attente en ambre, en échec en rouge.",
+      "useWhen": [
+        "montrer tout ce qui s'est passé sur un sujet, réglages automatiques et décisions humaines mêlés (« Romain a validé… ») → utiliser `ActivityFeed`",
+        "une timeline lisible où l'on voit qui a fait quoi → utiliser `ActivityFeed`"
+      ],
+      "dontUseFor": [
+        "les étapes d'un processus en cours → utiliser StepTrail",
+        "un historique sans auteur → utiliser ExpandableTimeline",
+        "un fil de discussion → utiliser le chat"
+      ],
+      "example": "<ActivityFeed items={[{ key: \"1\", avatar: <PersonFace name=\"Romain\" />, text: \"Romain a validé : mettre « Groupe Mat » en pause\", date: \"lundi 30 novembre, 9 h 52\", tone: \"good\" }]} testIdPrefix=\"ads-activity\" />"
     },
     {
       "name": "ExpandableTimeline",
