@@ -36,6 +36,8 @@ interface Props {
   euro?: boolean; // Prop pour activer le formatage en euro
   /** Hauteur du graphe en px (défaut 350). Réduire pour un rendu compact. */
   height?: number;
+  /** Étiquettes de l'axe horizontal : toutes (0, défaut) ou espacées quand les points sont nombreux (« preserveStartEnd »). */
+  tickInterval?: number | "preserveStartEnd";
 }
 
 // Fonction de formattage unifiée
@@ -65,6 +67,7 @@ export const LineChart: React.FC<Props> = ({
   euro = false,
   keys = [{ dataKey: "total", color: color }],
   height = 350,
+  tickInterval = 0,
 }) => {
   // Rendu compact : titre resserré et padding réduit quand on demande une petite hauteur.
   const compact = height < 260;
@@ -124,7 +127,8 @@ export const LineChart: React.FC<Props> = ({
             fontSize={10}
             tickLine={false}
             axisLine={false}
-            interval={0}
+            interval={tickInterval}
+            minTickGap={tickInterval === 0 ? 5 : 24}
           />
           <YAxis
             fontSize={12}
