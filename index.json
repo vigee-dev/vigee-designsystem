@@ -1,6 +1,6 @@
 {
   "version": "1.4.29",
-  "generatedAt": "2026-11-30T12:15:51.431Z",
+  "generatedAt": "2026-11-30T12:59:44.694Z",
   "readme": "Design system Vigee. Lis `rules`, puis les composants de `essentials` : ce sont les premières fiches de `components` (essential: true). Chaque fiche dit à quoi sert le composant (description), quand l'utiliser (useWhen), quand ne pas l'utiliser (dontUseFor), ses propriétés (props : « nom?: type = défaut ») et un exemple. Avant de créer un élément d'interface, cherche-le ici par son nom ou par son usage ; s'il n'existe pas, dis-le dans le ticket plutôt que d'en créer un à côté. `patterns` donne les assemblages courants (formulaire, dialogue, tableau). Les icônes sont à la fin : `iconMap` pour les raccourcis du Button, `icons.names` pour le reste.",
   "rules": [
     "UTILISE UNIQUEMENT les composants listés dans cet index — ne recrée jamais un composant existant.",
@@ -3916,6 +3916,7 @@
       "exportType": "named",
       "props": [
         "steps: StepTrailItem[]",
+        "tone?: StepTrailTone = \"amber\"",
         "onSelect?: (key: string) => void",
         "activeKey?: string",
         "disabled?: boolean",
@@ -3923,16 +3924,16 @@
         "className?: string"
       ],
       "formIntegration": false,
-      "description": "Étapes verticales en pastilles (cochée, en cours, à venir) qui se déroulent vers le bas avec l'avancement ; chaque pastille peut être cliquable pour y placer l'avancement.",
+      "description": "Étapes verticales en pastilles (cochée, en cours, à venir) qui se déroulent vers le bas avec l'avancement ; chaque pastille peut être cliquable pour y placer l'avancement, et la pastille en cours se glisse comme un curseur vers une autre étape. Une étape peut porter une phrase sous son titre et une mention à droite (qui la tient, sa durée).",
       "useWhen": [
-        "sous-étapes d'une étape de frise (cadrage, développement) qu'on lit d'un coup d'œil et qu'on peut avancer ou faire revenir d'un clic → utiliser `StepTrail`",
+        "sous-étapes d'une étape de frise (cadrage, développement) qu'on lit d'un coup d'œil et qu'on peut avancer ou faire revenir d'un clic ou en glissant → utiliser `StepTrail`",
         "montrer ce qui est franchi, l'étape en cours et seulement la suivante → utiliser `StepTrail`"
       ],
       "dontUseFor": [
         "formulaire découpé en étapes avec navigation suivant/précédent → utiliser Stepper",
         "liste de vérifications réussies ou échouées → utiliser une liste à coches"
       ],
-      "example": "<StepTrail steps={[{ key: \"code\", label: \"Étude du code\", mark: \"done\" }, { key: \"internal\", label: \"Étude interne\", mark: \"current\" }, { key: \"validation\", label: \"Validation interne\", mark: \"next\" }]} onSelect={(key) => move(key)} testIdPrefix=\"scoping-step\" />"
+      "example": "<StepTrail steps={[{ key: \"code\", label: \"Étude du code\", mark: \"done\" }, { key: \"internal\", label: \"Étude interne\", mark: \"current\", aside: \"Vigee · 2 h\" }, { key: \"validation\", label: \"Validation interne\", mark: \"next\" }]} onSelect={(key) => move(key)} testIdPrefix=\"scoping-step\" />"
     },
     {
       "name": "DataTable",
