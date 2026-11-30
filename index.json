@@ -1,6 +1,6 @@
 {
   "version": "1.4.29",
-  "generatedAt": "2026-11-29T13:58:54.013Z",
+  "generatedAt": "2026-11-30T08:18:57.418Z",
   "readme": "Design system Vigee. Lis `rules`, puis les composants de `essentials` : ce sont les premières fiches de `components` (essential: true). Chaque fiche dit à quoi sert le composant (description), quand l'utiliser (useWhen), quand ne pas l'utiliser (dontUseFor), ses propriétés (props : « nom?: type = défaut ») et un exemple. Avant de créer un élément d'interface, cherche-le ici par son nom ou par son usage ; s'il n'existe pas, dis-le dans le ticket plutôt que d'en créer un à côté. `patterns` donne les assemblages courants (formulaire, dialogue, tableau). Les icônes sont à la fin : `iconMap` pour les raccourcis du Button, `icons.names` pour le reste.",
   "rules": [
     "UTILISE UNIQUEMENT les composants listés dans cet index — ne recrée jamais un composant existant.",
@@ -1377,6 +1377,31 @@
       "example": "<LineContainer title=\"Informations personnelles\" subtitle=\"Nom, prénom, email\" icon={<UserIcon />} href=\"/profile/info\" />"
     },
     {
+      "name": "ShortList",
+      "category": "Container",
+      "importPath": "@vigee-designsystem/components/Container/ShortList",
+      "exportType": "named",
+      "props": [
+        "lines: readonly string[]",
+        "alerts?: readonly string[] = []",
+        "empty: string",
+        "shown?: number = 8",
+        "testIdPrefix: string",
+        "className?: string"
+      ],
+      "formIntegration": false,
+      "description": "Liste de phrases courte : les premières seulement, puis « Les N autres » pour tout voir ; des lignes d'alerte en rouge en dessous ; un texte quand elle est vide.",
+      "useWhen": [
+        "la liste des modifications d'un passage automatique, des réglages faits, des actions d'un jour → utiliser `ShortList`",
+        "une liste qui peut être longue mais dont on lit d'abord le début → utiliser `ShortList`"
+      ],
+      "dontUseFor": [
+        "un tableau à colonnes → utiliser Tables",
+        "un contenu secondaire entier à masquer → utiliser Collapsible"
+      ],
+      "example": "<ShortList lines={changes} alerts={failed} empty=\"Rien à modifier ce jour-là.\" shown={8} testIdPrefix=\"ads-changes\" />"
+    },
+    {
       "name": "DatePickerWithPresets",
       "category": "DatePickers",
       "importPath": "@vigee-designsystem/components/DatePickers/DatePickerWithPresets",
@@ -1401,6 +1426,38 @@
         "filtre de date dans une liste ou tableau → utiliser DatePickerFilter"
       ],
       "example": "<DatePickerWithPresets value={date} onChange={setDate} placeholder=\"Choisir une date\" />"
+    },
+    {
+      "name": "DecisionCard",
+      "category": "Decisions",
+      "importPath": "@vigee-designsystem/components/Decisions/DecisionCard",
+      "exportType": "named",
+      "props": [
+        "summary: string",
+        "status: DecisionCardStatus",
+        "doneLabel?: string",
+        "yesLabel?: string = \"Oui, faire\"",
+        "noLabel?: string = \"Non\"",
+        "expiry?: string | null",
+        "details?: { label: string; value: string }[] = []",
+        "error?: string | null",
+        "pending?: \"yes\" | \"no\" | null = null",
+        "onDecide: (decision: \"yes\" | \"no\") => void",
+        "testIdPrefix: string",
+        "children?: ReactNode",
+        "className?: string"
+      ],
+      "formIntegration": false,
+      "description": "Carte de décision légère : la phrase de ce qui sera fait, deux réponses (libellés au choix), l'échéance en petit, des détails repliés ; une fois répondue, elle se replie sur une ligne grise (fait, refusé, sans réponse).",
+      "useWhen": [
+        "un automatisme ou un agent attend un oui ou un non d'une personne (mettre en pause, envoyer, relever un budget) → utiliser `DecisionCard`",
+        "la même décision affichée dans un chat et en tête d'une page → utiliser `DecisionCard`"
+      ],
+      "dontUseFor": [
+        "confirmer une suppression dans une fenêtre → utiliser un dialogue de confirmation",
+        "un formulaire à plusieurs champs → utiliser les composants Forms"
+      ],
+      "example": "<DecisionCard summary=\"Mettre « Groupe Mat » en pause\" status=\"pending\" expiry=\"Sans réponse, rien ne change le 3 décembre.\" onDecide={(d) => answer(d)} testIdPrefix=\"decision-42\" />"
     },
     {
       "name": "StatusDialog",
@@ -2767,6 +2824,28 @@
       "example": "<BreakdownList title=\"Pays\" subtitle=\"30 derniers jours\" rows={[{ id: \"france\", label: \"France\", value: \"1 032\", percent: 87, children: regions }]} note=\"D'après l'adresse IP, approximatif\" testIdPrefix=\"leads-dashboard-site-country\" />"
     },
     {
+      "name": "FigureBand",
+      "category": "KPI",
+      "importPath": "@vigee-designsystem/components/KPI/FigureBand",
+      "exportType": "named",
+      "props": [
+        "figures: Figure[]",
+        "testIdPrefix: string",
+        "className?: string"
+      ],
+      "formIntegration": false,
+      "description": "Bande de chiffres à plat (style épuré) : pour chaque chiffre, son libellé gris, le grand chiffre fin et une ligne d'écart avec la fois d'avant, verte quand ça va dans le bon sens, rouge sinon.",
+      "useWhen": [
+        "« la dernière fois » d'un tableau de bord : dépensé, clics, visites, échanges, chacun avec son écart → utiliser `FigureBand`",
+        "quelques chiffres côte à côte sans carte autour → utiliser `FigureBand`"
+      ],
+      "dontUseFor": [
+        "grille de KPI en cartes avec objectif ou écart-type → utiliser NumberKPI",
+        "un seul chiffre héros dans un bloc → utiliser KpiPanel"
+      ],
+      "example": "<FigureBand figures={[{ key: \"cost\", label: \"Dépensé\", value: \"42,36 €\", current: 42.36, previous: 57.2, good: \"down\" }, { key: \"clicks\", label: \"Clics\", value: \"9\", current: 9, previous: 12, good: \"up\" }]} testIdPrefix=\"ads-last-run\" />"
+    },
+    {
       "name": "FunnelSteps",
       "category": "KPI",
       "importPath": "@vigee-designsystem/components/KPI/FunnelSteps",
@@ -2974,6 +3053,29 @@
         "une grille de métriques compactes → utiliser NumberKPI"
       ],
       "example": "<StatWidgetGroup title=\"Finances\" action={<button>Détail</button>}><StatWidget label=\"ARR\" value={4200} unit=\"€\" /></StatWidgetGroup>"
+    },
+    {
+      "name": "TopList",
+      "category": "KPI",
+      "importPath": "@vigee-designsystem/components/KPI/TopList",
+      "exportType": "named",
+      "props": [
+        "items: TopListItem[]",
+        "empty: string",
+        "testIdPrefix: string",
+        "className?: string"
+      ],
+      "formIntegration": false,
+      "description": "Top numéroté sobre : un rang gris clair, un titre, une ligne grise dessous (la provenance), et une phrase de chiffres à droite ; un texte quand la liste est vide.",
+      "useWhen": [
+        "les 3 meilleures annonces, pages ou campagnes avec leurs chiffres en une phrase → utiliser `TopList`",
+        "un classement où les chiffres sont du texte et non des montants → utiliser `TopList`"
+      ],
+      "dontUseFor": [
+        "classement de personnes avec avatar et montants en devise → utiliser Ranking",
+        "ventilation d'un total en parts → utiliser BreakdownList"
+      ],
+      "example": "<TopList items={[{ key: \"a\", title: \"Sur mesure, au forfait\", subtitle: \"Développement sur mesure\", figures: \"7 clics · 50,73 € · 3 visites qui lisent\" }]} empty=\"Pas encore d'annonce cliquée.\" testIdPrefix=\"ads-top\" />"
     },
     {
       "name": "Loader",
@@ -3899,6 +4001,28 @@
         "un seul niveau de filtre simple sans URL → utiliser TabMobile"
       ],
       "example": "<TabsResponsive query=\"tab\" defaultValue=\"overview\" options={[{ name: \"Vue générale\", value: \"overview\" }, { name: \"Détails\", value: \"details\", count: 3 }]} />"
+    },
+    {
+      "name": "ExpandableTimeline",
+      "category": "Timeline",
+      "importPath": "@vigee-designsystem/components/Timeline/ExpandableTimeline",
+      "exportType": "named",
+      "props": [
+        "entries: TimelineEntry[]",
+        "testIdPrefix: string",
+        "className?: string"
+      ],
+      "formIntegration": false,
+      "description": "Historique daté : une ligne par entrée (date à gauche, résumé à droite, en rouge si l'entrée a échoué), qu'un clic déplie sur ses détails ; une entrée sans détail ne se déplie pas.",
+      "useWhen": [
+        "l'historique des passages d'un automatisme avec ce qu'il a fait chaque fois → utiliser `ExpandableTimeline`",
+        "la liste des décisions passées avec leur réponse → utiliser `ExpandableTimeline`"
+      ],
+      "dontUseFor": [
+        "les étapes d'un processus en cours → utiliser StepTrail ou Stepper",
+        "un fil de discussion → utiliser le chat"
+      ],
+      "example": "<ExpandableTimeline entries={[{ key: \"1\", date: \"lundi 30 novembre, 6 h 30\", summary: \"12 modification(s) · la veille : 9 clics\", details: [\"Exclue : « twimm »\"] }]} testIdPrefix=\"ads-history\" />"
     },
     {
       "name": "Tooltip",
