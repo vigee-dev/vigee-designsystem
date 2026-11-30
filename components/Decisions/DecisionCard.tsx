@@ -1,5 +1,5 @@
 /**
- * @description Carte de décision légère : la phrase de ce qui sera fait, deux réponses (libellés au choix), l'échéance en petit, des détails repliés ; une fois répondue, elle se replie sur une ligne grise (fait, refusé, sans réponse).
+ * @description Carte de décision légère : la phrase de ce qui sera fait, deux réponses (libellés au choix) et « Autre… » pour répondre librement, l'échéance en petit, des détails repliés ; une fois répondue, elle se replie sur une ligne grise (fait, refusé, sans réponse).
  * @useWhen un automatisme ou un agent attend un oui ou un non d'une personne (mettre en pause, envoyer, relever un budget) → utiliser `DecisionCard` | la même décision affichée dans un chat et en tête d'une page → utiliser `DecisionCard`
  * @dontUseFor confirmer une suppression dans une fenêtre → utiliser un dialogue de confirmation | un formulaire à plusieurs champs → utiliser les composants Forms
  * @example <DecisionCard summary="Mettre « Groupe Mat » en pause" status="pending" expiry="Sans réponse, rien ne change le 3 décembre." onDecide={(d) => answer(d)} testIdPrefix="decision-42" />
@@ -10,6 +10,7 @@ import { useState, type ReactNode } from "react";
 import { PiCheckTickSingleStroke } from "../../icons/PikaIcons";
 import { Button } from "../Buttons/Button";
 import { cn } from "../lib/utils";
+import { DecisionOtherReply } from "./DecisionOtherReply";
 
 export type DecisionCardStatus = "pending" | "done" | "refused" | "expired";
 
@@ -27,9 +28,11 @@ type Props = {
   details?: { label: string; value: string }[];
   error?: string | null;
   /** La réponse en cours d'envoi. */
-  pending?: "yes" | "no" | null;
+  pending?: "yes" | "no" | "other" | null;
   onDecide: (decision: "yes" | "no") => void;
-  /** Préfixe des data-testid : `${prefix}`, `${prefix}-yes-btn`, `${prefix}-no-btn`, `${prefix}-details-btn`. */
+  /** « Autre… » : la personne écrit ce qu'elle veut (« oui, mais à Céline ») ; absent, pas de bouton. */
+  onOther?: (text: string) => void;
+  /** Préfixe des data-testid : `${prefix}`, `${prefix}-yes-btn`, `${prefix}-no-btn`, `${prefix}-other-btn`, `${prefix}-details-btn`. */
   testIdPrefix: string;
   children?: ReactNode;
   className?: string;
@@ -41,8 +44,9 @@ const DONE_LABEL: Record<Exclude<DecisionCardStatus, "pending">, string> = {
   expired: "Sans réponse, rien n'a changé",
 };
 
-export function DecisionCard({ summary, status, doneLabel, yesLabel = "Oui, faire", noLabel = "Non", expiry, details = [], error, pending = null, onDecide, testIdPrefix, children, className }: Props) {
+export function DecisionCard({ summary, status, doneLabel, yesLabel = "Oui, faire", noLabel = "Non", expiry, details = [], error, pending = null, onDecide, onOther, testIdPrefix, children, className }: Props) {
   const [open, setOpen] = useState(false);
+  const [writing, setWriting] = useState(false);
 
   if (status !== "pending") {
     const ok = status === "done";
@@ -77,6 +81,9 @@ export function DecisionCard({ summary, status, doneLabel, yesLabel = "Oui, fair
         )
       ) : null}
       {error ? <p className="mt-2 text-[12.5px] text-[#D0404A]">{error}</p> : null}
+      {writing && onOther ? (
+        <DecisionOtherReply onSend={onOther} onCancel={() => setWriting(false)} pending={pending === "other"} testIdPrefix={testIdPrefix} />
+      ) : (
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <Button onClick={() => onDecide("yes")} pending={pending === "yes"} disabled={pending !== null} data-testid={`${testIdPrefix}-yes-btn`}>
           {yesLabel}
@@ -84,8 +91,14 @@ export function DecisionCard({ summary, status, doneLabel, yesLabel = "Oui, fair
         <Button variant="ghost" onClick={() => onDecide("no")} pending={pending === "no"} disabled={pending !== null} data-testid={`${testIdPrefix}-no-btn`}>
           {noLabel}
         </Button>
+        {onOther ? (
+          <Button variant="ghost" onClick={() => setWriting(true)} disabled={pending !== null} data-testid={`${testIdPrefix}-other-btn`}>
+            Autre…
+          </Button>
+        ) : null}
         {expiry ? <span className="ml-auto text-[12px] text-slate-400">{expiry}</span> : null}
       </div>
+      )}
     </div>
   );
 }
