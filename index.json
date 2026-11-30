@@ -1,6 +1,6 @@
 {
   "version": "1.4.29",
-  "generatedAt": "2026-11-30T09:59:35.499Z",
+  "generatedAt": "2026-11-30T12:15:51.431Z",
   "readme": "Design system Vigee. Lis `rules`, puis les composants de `essentials` : ce sont les premières fiches de `components` (essential: true). Chaque fiche dit à quoi sert le composant (description), quand l'utiliser (useWhen), quand ne pas l'utiliser (dontUseFor), ses propriétés (props : « nom?: type = défaut ») et un exemple. Avant de créer un élément d'interface, cherche-le ici par son nom ou par son usage ; s'il n'existe pas, dis-le dans le ticket plutôt que d'en créer un à côté. `patterns` donne les assemblages courants (formulaire, dialogue, tableau). Les icônes sont à la fin : `iconMap` pour les raccourcis du Button, `icons.names` pour le reste.",
   "rules": [
     "UTILISE UNIQUEMENT les composants listés dans cet index — ne recrée jamais un composant existant.",
@@ -1442,14 +1442,15 @@
         "expiry?: string | null",
         "details?: { label: string; value: string }[] = []",
         "error?: string | null",
-        "pending?: \"yes\" | \"no\" | null = null",
+        "pending?: \"yes\" | \"no\" | \"other\" | null = null",
         "onDecide: (decision: \"yes\" | \"no\") => void",
+        "onOther?: (text: string) => void",
         "testIdPrefix: string",
         "children?: ReactNode",
         "className?: string"
       ],
       "formIntegration": false,
-      "description": "Carte de décision légère : la phrase de ce qui sera fait, deux réponses (libellés au choix), l'échéance en petit, des détails repliés ; une fois répondue, elle se replie sur une ligne grise (fait, refusé, sans réponse).",
+      "description": "Carte de décision légère : la phrase de ce qui sera fait, deux réponses (libellés au choix) et « Autre… » pour répondre librement, l'échéance en petit, des détails repliés ; une fois répondue, elle se replie sur une ligne grise (fait, refusé, sans réponse).",
       "useWhen": [
         "un automatisme ou un agent attend un oui ou un non d'une personne (mettre en pause, envoyer, relever un budget) → utiliser `DecisionCard`",
         "la même décision affichée dans un chat et en tête d'une page → utiliser `DecisionCard`"
@@ -1459,6 +1460,28 @@
         "un formulaire à plusieurs champs → utiliser les composants Forms"
       ],
       "example": "<DecisionCard summary=\"Mettre « Groupe Mat » en pause\" status=\"pending\" expiry=\"Sans réponse, rien ne change le 3 décembre.\" onDecide={(d) => answer(d)} testIdPrefix=\"decision-42\" />"
+    },
+    {
+      "name": "DecisionOtherReply",
+      "category": "Decisions",
+      "importPath": "@vigee-designsystem/components/Decisions/DecisionOtherReply",
+      "exportType": "named",
+      "props": [
+        "onSend: (text: string) => void",
+        "onCancel: () => void",
+        "pending?: boolean = false",
+        "testIdPrefix: string"
+      ],
+      "formIntegration": false,
+      "description": "Réponse libre sous une carte de décision : un champ « Dites ce que vous voulez », Envoyer, Annuler ; la phrase part à l'agent qui l'exécute.",
+      "useWhen": [
+        "la personne veut répondre autre chose que oui ou non à une décision (« oui, mais à Céline ») → utiliser `DecisionOtherReply` (déjà intégré à `DecisionCard` via `onOther`)"
+      ],
+      "dontUseFor": [
+        "un formulaire à plusieurs champs → utiliser les composants Forms",
+        "un message de chat ordinaire → utiliser la zone de saisie du chat"
+      ],
+      "example": "<DecisionOtherReply onSend={(text) => reply(text)} onCancel={() => setOpen(false)} testIdPrefix=\"decision-42\" />"
     },
     {
       "name": "StatusDialog",
