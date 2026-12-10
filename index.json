@@ -1,6 +1,6 @@
 {
   "version": "1.4.29",
-  "generatedAt": "2026-11-30T12:59:44.694Z",
+  "generatedAt": "2026-12-10T09:46:45.224Z",
   "readme": "Design system Vigee. Lis `rules`, puis les composants de `essentials` : ce sont les premières fiches de `components` (essential: true). Chaque fiche dit à quoi sert le composant (description), quand l'utiliser (useWhen), quand ne pas l'utiliser (dontUseFor), ses propriétés (props : « nom?: type = défaut ») et un exemple. Avant de créer un élément d'interface, cherche-le ici par son nom ou par son usage ; s'il n'existe pas, dis-le dans le ticket plutôt que d'en créer un à côté. `patterns` donne les assemblages courants (formulaire, dialogue, tableau). Les icônes sont à la fin : `iconMap` pour les raccourcis du Button, `icons.names` pour le reste.",
   "rules": [
     "UTILISE UNIQUEMENT les composants listés dans cet index — ne recrée jamais un composant existant.",
@@ -2974,7 +2974,9 @@
         "value: number",
         "direction?: \"up\" | \"down\" = \"up\"",
         "className?: string",
-        "delay?: number = 0"
+        "delay?: number = 0",
+        "decimals?: number = 0",
+        "locale?: string = \"en-US\""
       ],
       "formIntegration": false,
       "description": "Affiche un nombre animé qui défile jusqu'à sa valeur cible dès que le composant entre dans le viewport.",
@@ -2987,7 +2989,7 @@
         "valeur non numérique ou texte formaté complexe → utiliser KPI",
         "affichage statique sans animation → utiliser NumberKPI"
       ],
-      "example": "<NumberTicker value={42000} direction=\"up\" delay={0.3} className=\"text-4xl font-bold\" />"
+      "example": "<NumberTicker value={42000} direction=\"up\" delay={0.3} className=\"text-4xl font-bold\" /> | <NumberTicker value={96.9} decimals={1} locale=\"fr-FR\" />"
     },
     {
       "name": "Ranking",
@@ -3658,7 +3660,9 @@
         "side?: \"left\" | \"right\" | \"top\" | \"bottom\" = \"bottom\"",
         "size?: \"sm\" | \"md\" | \"lg\" = \"md\"",
         "scroll?: boolean = true",
-        "sheet?: boolean = false"
+        "sheet?: boolean = false",
+        "onInteractOutside?: (event: Event) => void",
+        "onEscapeKeyDown?: (event: KeyboardEvent) => void"
       ],
       "formIntegration": false,
       "description": "Panneau latéral/modal adaptatif : Dialog centré sur desktop, Sheet glissante sur mobile, avec titre, description et contenu personnalisable.",
